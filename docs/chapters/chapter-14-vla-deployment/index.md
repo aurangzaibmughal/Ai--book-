@@ -1,11 +1,11 @@
 ---
 id: index
-title: Chapter 13 - Deploying VLA Models to Physical Robots
+title: Chapter 14 - Deploying VLA Models to Physical Robots
 sidebar_label: Overview
 sidebar_position: 1
 ---
 
-# Chapter 13: Deploying VLA Models to Physical Robots
+# Chapter 14: Deploying VLA Models to Physical Robots
 
 ## Overview
 
@@ -23,7 +23,7 @@ The final chapter covers deploying trained VLA models to physical robots, includ
 
 ## Prerequisites
 
-- Completed Chapter 12: VLA Training
+- Completed Chapter 13: VLA Training
 - Access to physical robot or Jetson device
 - Understanding of edge computing
 - System integration experience
@@ -51,4 +51,4 @@ The final chapter covers deploying trained VLA models to physical robots, includ
 
 ---
 
-**Course Complete!** 🎉 You've finished all 13 chapters of the Physical AI & Humanoid Robotics textbook.
+**Course Complete!** 🎉 You've finished all 14 chapters of the Physical AI & Humanoid Robotics textbook.

@@ -38,4 +38,4 @@ Learn how to use ROS 2's communication mechanisms: Topics for continuous data st
 
 **Status**: 🚧 Content in development
 
-**Next Chapter**: [Chapter 4: URDF & Robot Modeling](../chapter-04-urdf-modeling/)
+**Next Chapter**: [Chapter 5: URDF & Robot Modeling](../chapter-05-urdf-modeling/)

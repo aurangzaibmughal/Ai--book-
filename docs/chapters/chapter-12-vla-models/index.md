@@ -1,11 +1,11 @@
 ---
 id: index
-title: Chapter 11 - Vision-Language-Action (VLA) Models
+title: Chapter 12 - Vision-Language-Action (VLA) Models
 sidebar_label: Overview
 sidebar_position: 1
 ---
 
-# Chapter 11: Vision-Language-Action (VLA) Models
+# Chapter 12: Vision-Language-Action (VLA) Models
 
 ## Overview
 
@@ -22,7 +22,7 @@ Explore Vision-Language-Action models that enable robots to understand natural l
 
 ## Prerequisites
 
-- Completed Chapter 10: Isaac Locomotion
+- Completed Chapter 11: Isaac Locomotion
 - Understanding of deep learning
 - Familiarity with transformers and LLMs
 
@@ -38,4 +38,4 @@ Explore Vision-Language-Action models that enable robots to understand natural l
 
 **Status**: 🚧 Content in development
 
-**Next Chapter**: [Chapter 12: VLA Training](../chapter-12-vla-training/)
+**Next Chapter**: [Chapter 13: VLA Training](../chapter-13-vla-training/)

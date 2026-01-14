@@ -1,11 +1,11 @@
 ---
 id: index
-title: Chapter 4 - URDF & Robot Modeling
+title: Chapter 5 - URDF & Robot Modeling
 sidebar_label: Overview
 sidebar_position: 1
 ---
 
-# Chapter 4: URDF & Robot Modeling
+# Chapter 5: URDF & Robot Modeling
 
 ## Overview
 
@@ -22,7 +22,7 @@ Master the Unified Robot Description Format (URDF) to create accurate robot mode
 
 ## Prerequisites
 
-- Completed Chapter 3: ROS 2 Workspace
+- Completed Chapter 4: ROS 2 Workspace & Build System
 - Basic understanding of 3D geometry
 - XML/YAML familiarity
 
@@ -38,4 +38,4 @@ Master the Unified Robot Description Format (URDF) to create accurate robot mode
 
 **Status**: 🚧 Content in development
 
-**Next Chapter**: [Chapter 5: ROS 2 Control](../chapter-05-ros2-control/)
+**Next Chapter**: [Chapter 6: ROS 2 Control](../chapter-06-ros2-control/)

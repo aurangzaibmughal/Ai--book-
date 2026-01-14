@@ -1,11 +1,11 @@
 ---
 id: index
-title: Chapter 9 - Robot Manipulation with Isaac Sim
+title: Chapter 10 - Robot Manipulation with Isaac Sim
 sidebar_label: Overview
 sidebar_position: 1
 ---
 
-# Chapter 9: Robot Manipulation with Isaac Sim
+# Chapter 10: Robot Manipulation with Isaac Sim
 
 ## Overview
 
@@ -22,7 +22,7 @@ Master robot manipulation tasks using NVIDIA Isaac Sim, including grasping, pick
 
 ## Prerequisites
 
-- Completed Chapter 8: Isaac Sim Introduction
+- Completed Chapter 9: Isaac Sim Introduction
 - Understanding of kinematics and dynamics
 - Familiarity with manipulation concepts
 
@@ -38,4 +38,4 @@ Master robot manipulation tasks using NVIDIA Isaac Sim, including grasping, pick
 
 **Status**: 🚧 Content in development
 
-**Next Chapter**: [Chapter 10: Isaac Locomotion](../chapter-10-isaac-locomotion/)
+**Next Chapter**: [Chapter 11: Isaac Locomotion](../chapter-11-isaac-locomotion/)

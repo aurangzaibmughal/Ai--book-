@@ -1,11 +1,11 @@
 ---
 id: index
-title: Chapter 5 - ROS 2 Control Framework
+title: Chapter 6 - ROS 2 Control Framework
 sidebar_label: Overview
 sidebar_position: 1
 ---
 
-# Chapter 5: ROS 2 Control Framework
+# Chapter 6: ROS 2 Control Framework
 
 ## Overview
 
@@ -22,7 +22,7 @@ Explore the ROS 2 Control framework for managing robot hardware interfaces and c
 
 ## Prerequisites
 
-- Completed Chapter 4: URDF & Robot Modeling
+- Completed Chapter 5: URDF & Robot Modeling
 - Understanding of control theory basics
 - C++ knowledge (helpful but not required)
 
@@ -38,4 +38,4 @@ Explore the ROS 2 Control framework for managing robot hardware interfaces and c
 
 **Status**: 🚧 Content in development
 
-**Next Chapter**: [Chapter 6: Gazebo Simulation](../chapter-06-gazebo-simulation/)
+**Next Chapter**: [Chapter 7: Gazebo Simulation](../chapter-07-gazebo-simulation/)

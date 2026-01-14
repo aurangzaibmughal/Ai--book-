@@ -1,11 +1,11 @@
 ---
 id: index
-title: Chapter 10 - Legged Locomotion with Isaac Sim
+title: Chapter 11 - Legged Locomotion with Isaac Sim
 sidebar_label: Overview
 sidebar_position: 1
 ---
 
-# Chapter 10: Legged Locomotion with Isaac Sim
+# Chapter 11: Legged Locomotion with Isaac Sim
 
 ## Overview
 
@@ -22,7 +22,7 @@ Learn to simulate and control legged robots, from quadrupeds to humanoids, using
 
 ## Prerequisites
 
-- Completed Chapter 9: Isaac Manipulation
+- Completed Chapter 10: Isaac Manipulation
 - Understanding of reinforcement learning basics
 - Familiarity with locomotion concepts
 
@@ -38,4 +38,4 @@ Learn to simulate and control legged robots, from quadrupeds to humanoids, using
 
 **Status**: 🚧 Content in development
 
-**Next Chapter**: [Chapter 11: Vision-Language-Action Models](../chapter-11-vla-models/)
+**Next Chapter**: [Chapter 12: Vision-Language-Action Models](../chapter-12-vla-models/)

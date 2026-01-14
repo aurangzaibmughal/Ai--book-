@@ -1,11 +1,11 @@
 ---
 id: index
-title: Chapter 6 - Gazebo Simulation
+title: Chapter 7 - Gazebo Simulation
 sidebar_label: Overview
 sidebar_position: 1
 ---
 
-# Chapter 6: Gazebo Simulation
+# Chapter 7: Gazebo Simulation
 
 ## Overview
 
@@ -22,7 +22,7 @@ Learn to simulate robots in Gazebo, the industry-standard physics-based simulato
 
 ## Prerequisites
 
-- Completed Chapter 5: ROS 2 Control
+- Completed Chapter 6: ROS 2 Control
 - URDF robot models
 - Basic physics understanding
 
@@ -38,4 +38,4 @@ Learn to simulate robots in Gazebo, the industry-standard physics-based simulato
 
 **Status**: 🚧 Content in development
 
-**Next Chapter**: [Chapter 7: Unity Simulation](../chapter-07-unity-simulation/)
+**Next Chapter**: [Chapter 8: Unity Simulation](../chapter-08-unity-simulation/)

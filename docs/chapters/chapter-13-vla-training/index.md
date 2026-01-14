@@ -1,11 +1,11 @@
 ---
 id: index
-title: Chapter 12 - Training VLA Models
+title: Chapter 13 - Training VLA Models
 sidebar_label: Overview
 sidebar_position: 1
 ---
 
-# Chapter 12: Training VLA Models
+# Chapter 13: Training VLA Models
 
 ## Overview
 
@@ -22,7 +22,7 @@ Learn to train and fine-tune Vision-Language-Action models for custom robotic ta
 
 ## Prerequisites
 
-- Completed Chapter 11: VLA Models
+- Completed Chapter 12: VLA Models
 - PyTorch or TensorFlow experience
 - Access to GPU resources
 - Understanding of training workflows
@@ -39,4 +39,4 @@ Learn to train and fine-tune Vision-Language-Action models for custom robotic ta
 
 **Status**: 🚧 Content in development
 
-**Next Chapter**: [Chapter 13: VLA Deployment](../chapter-13-vla-deployment/)
+**Next Chapter**: [Chapter 14: VLA Deployment](../chapter-14-vla-deployment/)

@@ -1,11 +1,11 @@
 ---
 id: index
-title: Chapter 8 - NVIDIA Isaac Sim Introduction
+title: Chapter 9 - NVIDIA Isaac Sim Introduction
 sidebar_label: Overview
 sidebar_position: 1
 ---
 
-# Chapter 8: NVIDIA Isaac Sim Introduction
+# Chapter 9: NVIDIA Isaac Sim Introduction
 
 ## Overview
 
@@ -22,7 +22,7 @@ Introduction to NVIDIA Isaac Sim, the GPU-accelerated robotics simulator built o
 
 ## Prerequisites
 
-- Completed Chapter 7: Unity Simulation
+- Completed Chapter 8: Unity Simulation
 - NVIDIA GPU (RTX series recommended)
 - Understanding of parallel computing concepts
 
@@ -38,4 +38,4 @@ Introduction to NVIDIA Isaac Sim, the GPU-accelerated robotics simulator built o
 
 **Status**: 🚧 Content in development
 
-**Next Chapter**: [Chapter 9: Isaac Manipulation](../chapter-09-isaac-manipulation/)
+**Next Chapter**: [Chapter 10: Isaac Manipulation](../chapter-10-isaac-manipulation/)

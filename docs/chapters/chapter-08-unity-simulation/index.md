@@ -1,11 +1,11 @@
 ---
 id: index
-title: Chapter 7 - Unity Simulation for Robotics
+title: Chapter 8 - Unity Simulation for Robotics
 sidebar_label: Overview
 sidebar_position: 1
 ---
 
-# Chapter 7: Unity Simulation for Robotics
+# Chapter 8: Unity Simulation for Robotics
 
 ## Overview
 
@@ -22,7 +22,7 @@ Discover how to use Unity for high-fidelity robot simulation with photorealistic
 
 ## Prerequisites
 
-- Completed Chapter 6: Gazebo Simulation
+- Completed Chapter 7: Gazebo Simulation
 - Basic Unity knowledge (helpful)
 - Understanding of 3D graphics concepts
 
@@ -38,4 +38,4 @@ Discover how to use Unity for high-fidelity robot simulation with photorealistic
 
 **Status**: 🚧 Content in development
 
-**Next Chapter**: [Chapter 8: NVIDIA Isaac Sim Introduction](../chapter-08-isaac-sim-intro/)
+**Next Chapter**: [Chapter 9: NVIDIA Isaac Sim Introduction](../chapter-09-isaac-sim-intro/)
