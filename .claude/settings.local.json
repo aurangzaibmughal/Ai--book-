@@ -39,7 +39,17 @@
       "Skill(sp.tasks)",
       "Bash(powershell:*)",
       "Bash(git rev-parse:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(gh run view:*)",
+      "Bash(gh run list:*)",
+      "Bash(git push:*)",
+      "Bash(curl:*)",
+      "WebFetch(domain:ai-book-five-mauve.vercel.app)",
+      "Bash(\".specify/scripts/bash/create-phr.sh\" --title \"Update constitution SpecKitPlus methodology\" --stage constitution --json)",
+      "Bash(ls:*)",
+      "Bash(git branch:*)",
+      "Bash(git --version)",
+      "Bash(git mv docs/chapters/chapter-03-ros2-workspace docs/chapters/chapter-03-ros2-communication-patterns)"
     ]
   }
 }

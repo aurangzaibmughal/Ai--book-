@@ -1,0 +1,33 @@
+docs/chapters/chapter-09-isaac-manipulation\index.md:41:**Next Chapter**: [Chapter 10: Isaac Locomotion](../chapter-10-isaac-locomotion/)
+docs/chapters/chapter-04-urdf-modeling\index.md:41:**Next Chapter**: [Chapter 5: ROS 2 Control](../chapter-05-ros2-control/)
+docs/chapters/chapter-06-gazebo-simulation\index.md:41:**Next Chapter**: [Chapter 7: Unity Simulation](../chapter-07-unity-simulation/)
+docs/chapters/chapter-12-vla-training\index.md:42:**Next Chapter**: [Chapter 13: VLA Deployment](../chapter-13-vla-deployment/)
+docs/chapters/chapter-08-isaac-sim-intro\index.md:41:**Next Chapter**: [Chapter 9: Isaac Manipulation](../chapter-09-isaac-manipulation/)
+docs/chapters/chapter-05-ros2-control\index.md:41:**Next Chapter**: [Chapter 6: Gazebo Simulation](../chapter-06-gazebo-simulation/)
+docs/chapters/chapter-11-vla-models\index.md:41:**Next Chapter**: [Chapter 12: VLA Training](../chapter-12-vla-training/)
+docs/chapters/chapter-03-ros2-workspace\COMPLIANCE-AUDIT.md:51:| **Directory Name** | `chapter-03-ros2-workspace` | N/A |
+docs/chapters/chapter-03-ros2-workspace\COMPLIANCE-AUDIT.md:591:1. **Rename** chapter directory to `chapter-03-communication-patterns`
+docs/chapters/chapter-10-isaac-locomotion\index.md:41:**Next Chapter**: [Chapter 11: Vision-Language-Action Models](../chapter-11-vla-models/)
+docs/chapters/chapter-07-unity-simulation\index.md:41:**Next Chapter**: [Chapter 8: NVIDIA Isaac Sim Introduction](../chapter-08-isaac-sim-intro/)
+docs/chapters/chapter-03-ros2-workspace\index.md:41:**Next Chapter**: [Chapter 4: URDF & Robot Modeling](../chapter-04-urdf-modeling/)
+docs/chapters/chapter-02-ros2-architecture\COMPLIANCE-AUDIT.md:52:chapter-02-ros2-architecture/
+docs/chapters/chapter-02-ros2-architecture\COMPLIANCE-AUDIT.md:243:   **Location**: docs/chapters/chapter-02-ros2-architecture/exercises.md
+docs/chapters/chapter-01-introduction\index.md:2:id: chapter-01-introduction
+docs/chapters/chapter-02-ros2-architecture\quiz.md:517:- **Excellent (21-25)**: Move to [Chapter 3: ROS 2 Workspace](../chapter-03-ros2-workspace/)
+docs/chapters/chapter-02-ros2-architecture\resources.md:299:**Ready for more?** Continue to [Chapter 3: ROS 2 Communication Patterns](../chapter-03-ros2-workspace/) to learn about topics, services, and actions in depth.
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:70:- `docs/chapters/chapter-02-ros2-architecture/exercises.md`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:85:- [ ] Checklist file created at `docs/chapters/chapter-02-ros2-architecture/VALIDATION-CHECKLIST.md`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:150:- `docs/chapters/chapter-02-ros2-architecture/VALIDATION-CHECKLIST.md`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:174:1. Create `docs/chapters/chapter-02-ros2-architecture/dependencies.md`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:240:- `docs/chapters/chapter-02-ros2-architecture/dependencies.md`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:243:- `docs/chapters/chapter-02-ros2-architecture/index.md` (add link to dependencies)
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:318:- `docs/chapters/chapter-02-ros2-architecture/index.md`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:354:- `docs/chapters/chapter-02-ros2-architecture/code-examples.md`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:403:- `docs/chapters/chapter-02-ros2-architecture/code-examples.md`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:404:- `docs/chapters/chapter-02-ros2-architecture/hands-on-lab.md`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:426:1. Create `docs/chapters/chapter-02-ros2-architecture/tests/` directory
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:433:- `docs/chapters/chapter-02-ros2-architecture/tests/test_temperature_publisher.py`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:434:- `docs/chapters/chapter-02-ros2-architecture/tests/test_integration.py`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:435:- `docs/chapters/chapter-02-ros2-architecture/tests/README.md`
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:438:- `docs/chapters/chapter-02-ros2-architecture/hands-on-lab.md` (add testing section)
+docs/chapters/chapter-02-ros2-architecture\REMEDIATION-PLAN.md:480:- `docs/chapters/chapter-02-ros2-architecture/concepts.md`

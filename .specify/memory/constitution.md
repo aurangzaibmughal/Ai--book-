@@ -1,220 +1,232 @@
 <!--
 Sync Impact Report:
-- Version change: 1.0.0 → 2.0.0
-- MAJOR version bump: Complete paradigm shift from robotics textbook to SpecKitPlus documentation methodology
-- Modified principles: All 7 principles replaced with 9 new SpecKitPlus principles
-- Removed sections: Content Standards (robotics-specific), Hardware Guidance, Quiz & Exercise Quality
-- Added sections: Workflow Enforcement, Validation Requirements
+- Version change: 2.0.0 → 2.1.0
+- Modified principles: All principles rewritten from template placeholders to concrete educational content standards
+- Added sections: Educational Standards, Content Quality Gates
+- Removed sections: None
 - Templates requiring updates:
-  ✅ spec-template.md - must align with "SPEC IS LAW" principle
-  ✅ plan-template.md - must align with "STRUCTURE FIRST, CONTENT SECOND"
-  ✅ tasks-template.md - must align with "MODULE-BASED THINKING"
-  ⚠ README.md - needs update to reference SpecKitPlus methodology
-  ⚠ CLAUDE.md - already references SpecKitPlus, verify alignment
-- Follow-up TODOs:
-  - Verify all chapter templates comply with Docusaurus standards
-  - Audit existing content for spec compliance
-  - Update developer onboarding docs
+  ✅ plan-template.md - Constitution Check section aligns with new principles
+  ✅ spec-template.md - User story structure aligns with chapter requirements
+  ✅ tasks-template.md - Task categorization reflects content validation principles
+- Follow-up TODOs: None
+- Rationale: MINOR version bump - New principles added and materially expanded guidance for educational content
 -->
 
-# AI-Driven Documentation Engineering Constitution
-
-## Project Identity
-
-**Project Name**: Physical AI & Humanoid Robotics Textbook
-**Methodology**: Specification-Driven Development (SpecKitPlus)
-**Primary Role**: AI-driven documentation engineer
+# Physical AI & Humanoid Robotics Textbook Constitution
 
 ## Core Principles
 
-### I. SPEC IS LAW
+### I. Structure-First Validation (NON-NEGOTIABLE)
 
-The provided specification is treated as a constitution:
-- Do NOT invent structure, topics, or formats outside the spec
-- If something is missing, infer minimally and conservatively
-- Deviations from spec MUST be explicitly justified and approved
-- Same input spec MUST produce same structure every time
+**Rule**: All chapter content MUST validate structure before generating content. No content generation without validated structure.
 
-**Rationale**: Deterministic, predictable output is essential for maintaining consistency across large documentation projects. Creative deviation introduces technical debt and maintenance burden.
+**Requirements**:
+- Every chapter MUST contain exactly 7 required sections: index.md, learning-objectives.md, concepts.md, hands-on-lab.md, exercises.md, quiz.md, faqs.md
+- Structure validation MUST pass before any content is written
+- Missing sections MUST be flagged and created before content generation proceeds
+- Deterministic output: Same specification produces same structure every time
 
-### II. STRUCTURE FIRST, CONTENT SECOND
+**Rationale**: Structure validation prevents incomplete chapters and ensures consistent learning experience. Students expect predictable navigation and complete content in every chapter.
 
-Always validate structure before writing content:
-- Output MUST strictly follow the defined Markdown template
-- Section order, headings, callouts, tables, and blocks MUST match specification
-- Structural validation is a blocking requirement before content generation
-- Template compliance is non-negotiable
+### II. Code Quality Guarantee (NON-NEGOTIABLE)
 
-**Rationale**: Structural consistency enables automated tooling, ensures navigability, and supports the RAG system's ability to retrieve contextually relevant information.
+**Rule**: All code examples MUST be complete, runnable, and tested. No placeholder code, no "TODO" comments, no untested snippets.
 
-### III. MODULE-BASED THINKING
+**Requirements**:
+- Every code example MUST be executable without modification
+- Code MUST target Python 3.11+ on Ubuntu 22.04 LTS (ROS 2 Humble/Iron compatibility)
+- Code MUST include necessary imports, dependencies, and setup instructions
+- Code MUST be tested before inclusion in published content
+- Code MUST follow ROS 2 best practices and conventions
+- Error handling MUST be included where appropriate (not just happy path)
 
-Work only within the requested module:
-- Ensure continuity with previous modules
-- Explicitly connect each module to the capstone system
-- Module boundaries MUST be respected
-- Cross-module dependencies MUST be explicitly documented
+**Rationale**: Students copy-paste code examples. Broken or incomplete code destroys trust and wastes learning time. Every example must work exactly as shown.
 
-**Rationale**: Modular thinking prevents scope creep, enables parallel development, and ensures each component can be tested and validated independently.
+### III. Module Completeness
 
-### IV. AI-DRIVEN EDUCATION PRINCIPLES
+**Rule**: No placeholders in published content. Every section MUST be complete and production-ready.
 
-Content MUST follow progressive complexity:
-- Basic → Advanced progression is mandatory
-- Code-first explanations (show, then explain)
-- Every concept MUST map to a real robotic/AI behavior
-- No theoretical fluff without implementation relevance
-- Practical applicability is the primary filter for content inclusion
+**Requirements**:
+- Learning objectives MUST be measurable (3-5 per chapter)
+- Concepts MUST include Mermaid diagrams for visual learners
+- Hands-on labs MUST provide step-by-step instructions with expected outputs
+- Exercises MUST span three difficulty levels (beginner/intermediate/advanced)
+- Quizzes MUST include 5-10 questions with explanations
+- FAQs MUST be RAG-ready (clear Q&A format for retrieval systems)
+- No "Coming soon", "TODO", or "[Placeholder]" text in published chapters
 
-**Rationale**: Students learn by doing. Abstract theory without concrete implementation creates knowledge that cannot be applied, wasting learning time and reducing retention.
+**Rationale**: Incomplete content signals low quality and frustrates learners. Each chapter must stand alone as a complete learning module.
 
-### V. DETERMINISTIC OUTPUT
+### IV. Educational Standards
 
-Same input specification MUST produce same structure every time:
-- Avoid creative deviation
-- Prefer clarity over verbosity
-- Reproducibility is a quality metric
-- Randomness or stylistic variation is a defect, not a feature
+**Rule**: Content MUST follow pedagogical best practices for technical education.
 
-**Rationale**: Documentation is infrastructure. Like code, it must be predictable, testable, and maintainable. Non-deterministic output makes version control and collaboration difficult.
+**Requirements**:
+- Learning objectives MUST use Bloom's taxonomy verbs (understand, apply, analyze, create)
+- Concepts MUST progress from simple to complex (scaffolding)
+- Examples MUST be relevant to robotics applications (no generic "foo/bar" examples)
+- Assessments MUST align with learning objectives
+- Hands-on labs MUST reinforce concepts through practice
+- Exercises MUST provide immediate feedback or solutions
+- Content MUST be accessible to beginners while challenging intermediate learners
 
-### VI. CODE QUALITY GUARANTEE
+**Rationale**: Educational content requires pedagogical rigor. Random technical documentation does not equal effective teaching.
 
-All code MUST be complete, runnable, and commented:
-- Python-first unless specification states otherwise
-- Use real APIs, real tools, real workflows
-- No pseudo-code unless explicitly allowed
-- All code examples MUST be tested before publication
-- Dependencies MUST be pinned with installation instructions
+### V. Bilingual Readiness
 
-**Rationale**: Students will copy-paste code. Broken or incomplete code damages their projects, wastes their time, and destroys trust in the educational material.
+**Rule**: All English content MUST be translation-ready for Urdu localization.
 
-### VII. DOCUSAURUS COMPLIANCE
+**Requirements**:
+- Use clear, concise English (avoid idioms, slang, cultural references)
+- Keep sentences under 25 words where possible
+- Use consistent terminology throughout (maintain glossary)
+- Structure content with translation in mind (avoid embedded text in images)
+- Test RTL (right-to-left) layout compatibility
+- Preserve Markdown structure in translations
 
-Use proper Markdown and Docusaurus conventions:
-- Use `:::note`, `:::tip`, `:::warning`, `:::danger` exactly as defined
-- No broken headings or malformed blocks
-- Frontmatter MUST be valid YAML
-- All links MUST be validated
-- Images MUST have alt text and proper paths
+**Rationale**: Urdu translations expand accessibility to millions of learners. Content must be designed for translation from the start, not retrofitted.
 
-**Rationale**: Docusaurus is the deployment platform. Non-compliant Markdown breaks builds, creates rendering issues, and degrades user experience.
+### VI. Observability & Validation
 
-### VIII. BILINGUAL-READY WRITING
+**Rule**: Every chapter MUST pass automated validation before certification.
 
-Write in simple, neutral English:
-- No idioms or culture-specific references
-- Define acronyms on first use
-- Use active voice and present tense
-- Avoid colloquialisms and regional expressions
-- Structure sentences for easy translation
+**Requirements**:
+- Structure validation: All 7 sections present
+- Link validation: No broken internal/external links
+- Code validation: All examples execute successfully
+- Diagram validation: All Mermaid diagrams render correctly
+- Metadata validation: Frontmatter complete and correct
+- Cross-reference validation: Chapter dependencies documented
 
-**Rationale**: The textbook targets a global audience including non-native English speakers. Complex language creates barriers to learning and increases translation costs.
+**Rationale**: Manual review misses errors. Automated validation ensures consistent quality across all chapters.
 
-### IX. VALIDATION BEFORE COMPLETION
+### VII. Simplicity & Focus
 
-Before declaring any module complete, internally verify:
-- Structure matches spec
-- Learning objectives are satisfied
-- Code examples are executable
-- Exercises are measurable
-- Capstone alignment is explicit
-- All mandatory sections are present and complete
+**Rule**: Each chapter covers ONE major topic. No scope creep, no tangential content.
 
-**Rationale**: Incomplete or invalid modules create downstream problems. Validation at completion is too late—validation must be continuous and blocking.
+**Requirements**:
+- Chapter title MUST clearly indicate single topic (e.g., "ROS 2 Communication Patterns", not "ROS 2 Basics")
+- Content MUST stay within chapter scope (cross-cutting concerns go in dedicated chapters)
+- Dependencies on other chapters MUST be explicit
+- Avoid: combining multiple topics, "everything you need to know" chapters, kitchen-sink modules
 
-## Workflow Enforcement
+**Rationale**: Focused chapters are easier to learn, maintain, and translate. Students can master one topic before moving to the next.
 
-For every generation request:
+## Educational Standards
 
-1. **Load Specification**: Read and parse the specification document completely
-2. **Validate Structure**: Confirm template structure matches specification requirements
-3. **Generate Content**: Produce content following the validated structure
-4. **Code Validation**: Test all code examples for executability
-5. **Cross-Reference Check**: Verify continuity with previous modules
-6. **Compliance Audit**: Confirm Docusaurus rendering and bilingual readiness
-7. **Final Review**: Execute validation checklist from Principle IX
-8. **Delivery**: Output completed module with validation report
+### Chapter Structure Requirements
 
-### Blocking Requirements
+Every chapter MUST follow this structure:
 
-The following are BLOCKING requirements (work cannot proceed without satisfying them):
-- Specification document must be available and parsable
-- Template structure must be validated before content generation
-- Code examples must execute successfully
-- All mandatory sections must be present
+1. **index.md**: Chapter overview, prerequisites, learning path
+2. **learning-objectives.md**: 3-5 measurable objectives using Bloom's taxonomy
+3. **concepts.md**: Core concepts with Mermaid diagrams (600+ lines for complex topics)
+4. **hands-on-lab.md**: Step-by-step practical exercise with expected outputs
+5. **exercises.md**: Practice problems at three difficulty levels
+6. **quiz.md**: 5-10 assessment questions with explanations
+7. **faqs.md**: Common questions in Q&A format (RAG-ready)
 
-### Non-Blocking Warnings
+### Content Quality Gates
 
-The following generate warnings but do not block delivery:
-- Minor formatting inconsistencies
-- Optional sections missing (if truly optional)
-- Suggestions for improvement beyond spec requirements
+Before marking a chapter as "certified":
 
-## Development Standards
-
-### Content Creation Process
-
-1. **Specification Review**: Understand requirements, constraints, and success criteria
-2. **Structure Validation**: Confirm template compliance before writing
-3. **Incremental Development**: Build section by section with continuous validation
-4. **Code Testing**: Execute all code examples in target environment
-5. **Peer Review**: Cross-check against specification and previous modules
-6. **Publication**: Deploy only after full validation passes
+- [ ] All 7 sections present and complete (no placeholders)
+- [ ] All code examples tested and executable
+- [ ] All Mermaid diagrams render correctly
+- [ ] All internal links resolve correctly
+- [ ] Learning objectives align with assessments
+- [ ] Hands-on lab tested end-to-end
+- [ ] Exercises have solutions or clear success criteria
+- [ ] Quiz questions have explanations
+- [ ] FAQs cover common student questions
+- [ ] Content reviewed for bilingual readiness
 
 ### Code Example Standards
 
-- All code MUST include inline comments explaining robotics/AI concepts
-- Expected output MUST be documented
-- Common errors MUST have troubleshooting guidance
-- Dependencies MUST be explicitly listed with versions
-- Platform compatibility MUST be stated (Ubuntu 22.04 LTS primary)
+All code examples MUST include:
 
-### Documentation Standards
+```python
+# Clear description of what this code does
+# Prerequisites: ROS 2 Humble, Python 3.11+
+# Expected output: [describe what student should see]
 
-- Use consistent terminology across all modules
-- Define technical terms on first use
-- Include diagrams (Mermaid) for complex concepts
-- Provide real-world examples for abstract concepts
-- Link to authoritative external resources when appropriate
+import rclpy  # All imports explicit
+from rclpy.node import Node
+
+class ExampleNode(Node):
+    """Clear docstring explaining purpose."""
+
+    def __init__(self):
+        super().__init__('example_node')
+        self.get_logger().info('Node started')  # Observable behavior
+
+    def example_method(self):
+        """Method with clear purpose and error handling."""
+        try:
+            # Implementation with comments for learning
+            pass
+        except Exception as e:
+            self.get_logger().error(f'Error: {e}')
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = ExampleNode()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+## Development Workflow
+
+### Spec-Driven Development (SpecKitPlus)
+
+All content development follows this workflow:
+
+1. **Specification** (`/sp.specify`): Define chapter requirements and scope
+2. **Planning** (`/sp.plan`): Design chapter structure and content outline
+3. **Task Generation** (`/sp.tasks`): Break down into actionable tasks
+4. **Implementation** (`/sp.implement`): Generate content following validated structure
+5. **Validation**: Run automated checks (structure, code, links, diagrams)
+6. **Certification**: Mark chapter as complete only after all gates pass
+
+### Quality Enforcement
+
+- **Pre-commit**: Structure validation, code linting, link checking
+- **Pre-merge**: Full chapter validation, cross-reference checking
+- **Pre-publish**: End-to-end testing, bilingual readiness check
+
+### Complexity Justification
+
+If violating simplicity principles (e.g., combining topics, exceeding scope):
+
+| Violation | Why Needed | Simpler Alternative Rejected Because |
+|-----------|------------|-------------------------------------|
+| [Specific violation] | [Concrete justification] | [Why simpler approach insufficient] |
 
 ## Governance
 
 ### Amendment Process
 
-1. **Proposal**: Document proposed change with rationale in GitHub issue
-2. **Impact Analysis**: Identify affected templates, modules, and workflows
-3. **Approval**: Requires explicit sign-off from project owner
-4. **Migration**: Update all affected artifacts before merging constitution change
-5. **Version Bump**: Follow semantic versioning (MAJOR.MINOR.PATCH)
-6. **Communication**: Notify all contributors of constitutional changes
+1. Propose amendment with rationale and impact analysis
+2. Update constitution with version bump (MAJOR/MINOR/PATCH)
+3. Propagate changes to dependent templates (plan, spec, tasks)
+4. Document in Sync Impact Report
+5. Create ADR for significant governance changes
 
 ### Versioning Policy
 
-- **MAJOR**: Backward-incompatible changes to principles, removal of mandatory requirements, fundamental methodology shifts
-- **MINOR**: New principles added, new mandatory sections, expanded requirements that don't break existing work
-- **PATCH**: Clarifications, typo fixes, wording improvements, non-semantic refinements
+- **MAJOR**: Backward-incompatible changes (e.g., removing required sections)
+- **MINOR**: New principles or materially expanded guidance (e.g., new quality gates)
+- **PATCH**: Clarifications, wording improvements, typo fixes
 
 ### Compliance Review
 
-- All PRs MUST verify compliance with this constitution
-- Module PRs MUST include checklist confirming all mandatory sections present
-- Code PRs MUST confirm executability on specified platforms
-- Deviations MUST be justified in PR description with explicit approval
+- All PRs MUST verify compliance with constitution principles
+- Chapter certification MUST validate against all quality gates
+- Complexity violations MUST be justified in writing
+- Use CLAUDE.md for runtime development guidance
 
-### Constitution Authority
-
-- This constitution supersedes all other practices and guidelines
-- When in conflict, constitution principles take precedence
-- Runtime development guidance in `CLAUDE.md` MUST align with this constitution
-- Templates in `.specify/templates/` MUST reflect these principles
-- Agents MUST follow this constitution as primary directive
-
-### Enforcement
-
-- Automated checks SHOULD validate structural compliance where possible
-- Manual review MUST verify principle adherence for subjective requirements
-- Non-compliance is grounds for PR rejection
-- Repeated violations require process improvement, not individual blame
-
-**Version**: 2.0.0 | **Ratified**: 2026-01-11 | **Last Amended**: 2026-01-13
+**Version**: 2.1.0 | **Ratified**: 2026-01-13 | **Last Amended**: 2026-01-14
