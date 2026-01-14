@@ -44,4 +44,4 @@ sidebar_position: 1
 - کوڈ کی مثالیں
 - مشقیں اور کوئزز
 
-**اگلا باب**: [باب 3: ROS 2 ورک اسپیس سیٹ اپ](../chapter-03-ros2-workspace/)
+**اگلا باب**: [باب 3: ROS 2 مواصلاتی نمونے](../chapter-03-ros2-communication-patterns/)

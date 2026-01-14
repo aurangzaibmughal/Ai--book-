@@ -1,232 +1,173 @@
 <!--
 Sync Impact Report:
-- Version change: 2.0.0 → 2.1.0
-- Modified principles: All principles rewritten from template placeholders to concrete educational content standards
-- Added sections: Educational Standards, Content Quality Gates
+- Version change: 2.0.0 → 3.0.0
+- Rationale: MAJOR bump - Complete rewrite of principles for Physical AI & Humanoid Robotics textbook project
+- Modified principles: All 6 principles redefined for production-ready educational platform
+- Added sections: None (using standard template structure)
 - Removed sections: None
 - Templates requiring updates:
-  ✅ plan-template.md - Constitution Check section aligns with new principles
-  ✅ spec-template.md - User story structure aligns with chapter requirements
-  ✅ tasks-template.md - Task categorization reflects content validation principles
+  ✅ .specify/templates/plan-template.md - Constitution Check section aligns with new principles
+  ✅ .specify/templates/spec-template.md - Requirements structure supports new principles
+  ✅ .specify/templates/tasks-template.md - Task categorization supports testing and quality principles
 - Follow-up TODOs: None
-- Rationale: MINOR version bump - New principles added and materially expanded guidance for educational content
 -->
 
 # Physical AI & Humanoid Robotics Textbook Constitution
 
 ## Core Principles
 
-### I. Structure-First Validation (NON-NEGOTIABLE)
+### I. Code Quality
 
-**Rule**: All chapter content MUST validate structure before generating content. No content generation without validated structure.
+All code examples and implementations MUST be production-ready with proper error handling, clear documentation, and type hints. Python code MUST follow PEP 8 standards.
 
-**Requirements**:
-- Every chapter MUST contain exactly 7 required sections: index.md, learning-objectives.md, concepts.md, hands-on-lab.md, exercises.md, quiz.md, faqs.md
-- Structure validation MUST pass before any content is written
-- Missing sections MUST be flagged and created before content generation proceeds
-- Deterministic output: Same specification produces same structure every time
+**Non-negotiable rules:**
+- Every function and class MUST include docstrings with parameter types and return values
+- All code examples MUST be complete, runnable, and tested before publication
+- Error handling MUST be explicit with clear error messages
+- Type hints MUST be used for all function signatures
+- Code MUST pass linting (flake8, pylint) with zero errors
 
-**Rationale**: Structure validation prevents incomplete chapters and ensures consistent learning experience. Students expect predictable navigation and complete content in every chapter.
+**Rationale**: Educational content with broken or incomplete code examples damages learner trust and creates confusion. Production-ready code demonstrates best practices and prepares learners for real-world development.
 
-### II. Code Quality Guarantee (NON-NEGOTIABLE)
+### II. Architecture
 
-**Rule**: All code examples MUST be complete, runnable, and tested. No placeholder code, no "TODO" comments, no untested snippets.
+System architecture MUST follow microservices patterns with FastAPI, clear separation of concerns (services, routers, models), and environment-based configuration.
 
-**Requirements**:
-- Every code example MUST be executable without modification
-- Code MUST target Python 3.11+ on Ubuntu 22.04 LTS (ROS 2 Humble/Iron compatibility)
-- Code MUST include necessary imports, dependencies, and setup instructions
-- Code MUST be tested before inclusion in published content
-- Code MUST follow ROS 2 best practices and conventions
-- Error handling MUST be included where appropriate (not just happy path)
+**Non-negotiable rules:**
+- Services MUST be independently deployable and testable
+- Business logic MUST reside in service layer, NOT in routers
+- Models MUST be separate from business logic
+- Configuration MUST use environment variables (`.env` files), NEVER hardcoded values
+- API endpoints MUST follow RESTful conventions
+- Dependencies MUST be explicitly declared and version-pinned
 
-**Rationale**: Students copy-paste code examples. Broken or incomplete code destroys trust and wastes learning time. Every example must work exactly as shown.
+**Rationale**: Clear architectural boundaries enable scalability, maintainability, and independent testing. Microservices architecture aligns with modern cloud-native practices that learners will encounter professionally.
 
-### III. Module Completeness
+### III. Testing
 
-**Rule**: No placeholders in published content. Every section MUST be complete and production-ready.
+All service functions MUST have unit tests, all API endpoints MUST have integration tests, and code coverage MUST meet or exceed 80%.
 
-**Requirements**:
-- Learning objectives MUST be measurable (3-5 per chapter)
-- Concepts MUST include Mermaid diagrams for visual learners
-- Hands-on labs MUST provide step-by-step instructions with expected outputs
-- Exercises MUST span three difficulty levels (beginner/intermediate/advanced)
-- Quizzes MUST include 5-10 questions with explanations
-- FAQs MUST be RAG-ready (clear Q&A format for retrieval systems)
-- No "Coming soon", "TODO", or "[Placeholder]" text in published chapters
+**Non-negotiable rules:**
+- Unit tests MUST be written for every service function
+- Integration tests MUST cover all API endpoints with success and error scenarios
+- Test coverage MUST be measured and reported (pytest-cov)
+- Tests MUST run in CI/CD pipeline and block merges if failing
+- Test data MUST be isolated and reproducible
+- Minimum 80% code coverage MUST be maintained
 
-**Rationale**: Incomplete content signals low quality and frustrates learners. Each chapter must stand alone as a complete learning module.
+**Rationale**: Comprehensive testing ensures code reliability, prevents regressions, and demonstrates quality assurance practices essential for production systems. Testing discipline is a core professional skill.
 
-### IV. Educational Standards
+### IV. User Experience
 
-**Rule**: Content MUST follow pedagogical best practices for technical education.
+System MUST deliver fast response times (under 2 seconds for chat interactions), clear error messages, and bilingual support (English + Urdu).
 
-**Requirements**:
-- Learning objectives MUST use Bloom's taxonomy verbs (understand, apply, analyze, create)
-- Concepts MUST progress from simple to complex (scaffolding)
-- Examples MUST be relevant to robotics applications (no generic "foo/bar" examples)
-- Assessments MUST align with learning objectives
-- Hands-on labs MUST reinforce concepts through practice
-- Exercises MUST provide immediate feedback or solutions
-- Content MUST be accessible to beginners while challenging intermediate learners
+**Non-negotiable rules:**
+- API response times MUST be under 2 seconds for 95th percentile
+- Error messages MUST be user-friendly, actionable, and bilingual
+- All user-facing text MUST support English and Urdu locales
+- UI MUST be responsive and accessible (WCAG 2.1 Level AA)
+- Loading states MUST be visible for operations exceeding 500ms
+- Performance MUST be monitored and degradation MUST trigger alerts
 
-**Rationale**: Educational content requires pedagogical rigor. Random technical documentation does not equal effective teaching.
+**Rationale**: Fast, clear, and accessible experiences are fundamental to effective learning. Bilingual support ensures accessibility for Urdu-speaking learners. Performance directly impacts user satisfaction and engagement.
 
-### V. Bilingual Readiness
+### V. Security
 
-**Rule**: All English content MUST be translation-ready for Urdu localization.
+Security MUST be enforced through zero hardcoded secrets, input validation on all endpoints, and rate limiting on API calls.
 
-**Requirements**:
-- Use clear, concise English (avoid idioms, slang, cultural references)
-- Keep sentences under 25 words where possible
-- Use consistent terminology throughout (maintain glossary)
-- Structure content with translation in mind (avoid embedded text in images)
-- Test RTL (right-to-left) layout compatibility
-- Preserve Markdown structure in translations
+**Non-negotiable rules:**
+- Secrets MUST be stored in environment variables or secure vaults, NEVER in code
+- All user input MUST be validated and sanitized before processing
+- API endpoints MUST implement rate limiting to prevent abuse
+- Authentication MUST use industry-standard protocols (OAuth 2.0, JWT)
+- Sensitive data MUST be encrypted at rest and in transit (TLS 1.3+)
+- Security vulnerabilities MUST be scanned (Dependabot, Snyk) and patched promptly
 
-**Rationale**: Urdu translations expand accessibility to millions of learners. Content must be designed for translation from the start, not retrofitted.
+**Rationale**: Security breaches damage user trust and expose learners to risk. Security-first development practices are essential professional skills and protect the platform and its users.
 
-### VI. Observability & Validation
+### VI. Documentation
 
-**Rule**: Every chapter MUST pass automated validation before certification.
+Documentation MUST be comprehensive, including README files, API documentation with examples, and deployment guides.
 
-**Requirements**:
-- Structure validation: All 7 sections present
-- Link validation: No broken internal/external links
-- Code validation: All examples execute successfully
-- Diagram validation: All Mermaid diagrams render correctly
-- Metadata validation: Frontmatter complete and correct
-- Cross-reference validation: Chapter dependencies documented
+**Non-negotiable rules:**
+- README MUST include quick start, installation, usage, and troubleshooting
+- API endpoints MUST be documented with OpenAPI/Swagger specifications
+- Code examples MUST include inline comments explaining key concepts
+- Deployment guides MUST cover local, staging, and production environments
+- Architecture decisions MUST be documented in ADRs (Architecture Decision Records)
+- Documentation MUST be kept in sync with code changes
 
-**Rationale**: Manual review misses errors. Automated validation ensures consistent quality across all chapters.
-
-### VII. Simplicity & Focus
-
-**Rule**: Each chapter covers ONE major topic. No scope creep, no tangential content.
-
-**Requirements**:
-- Chapter title MUST clearly indicate single topic (e.g., "ROS 2 Communication Patterns", not "ROS 2 Basics")
-- Content MUST stay within chapter scope (cross-cutting concerns go in dedicated chapters)
-- Dependencies on other chapters MUST be explicit
-- Avoid: combining multiple topics, "everything you need to know" chapters, kitchen-sink modules
-
-**Rationale**: Focused chapters are easier to learn, maintain, and translate. Students can master one topic before moving to the next.
-
-## Educational Standards
-
-### Chapter Structure Requirements
-
-Every chapter MUST follow this structure:
-
-1. **index.md**: Chapter overview, prerequisites, learning path
-2. **learning-objectives.md**: 3-5 measurable objectives using Bloom's taxonomy
-3. **concepts.md**: Core concepts with Mermaid diagrams (600+ lines for complex topics)
-4. **hands-on-lab.md**: Step-by-step practical exercise with expected outputs
-5. **exercises.md**: Practice problems at three difficulty levels
-6. **quiz.md**: 5-10 assessment questions with explanations
-7. **faqs.md**: Common questions in Q&A format (RAG-ready)
-
-### Content Quality Gates
-
-Before marking a chapter as "certified":
-
-- [ ] All 7 sections present and complete (no placeholders)
-- [ ] All code examples tested and executable
-- [ ] All Mermaid diagrams render correctly
-- [ ] All internal links resolve correctly
-- [ ] Learning objectives align with assessments
-- [ ] Hands-on lab tested end-to-end
-- [ ] Exercises have solutions or clear success criteria
-- [ ] Quiz questions have explanations
-- [ ] FAQs cover common student questions
-- [ ] Content reviewed for bilingual readiness
-
-### Code Example Standards
-
-All code examples MUST include:
-
-```python
-# Clear description of what this code does
-# Prerequisites: ROS 2 Humble, Python 3.11+
-# Expected output: [describe what student should see]
-
-import rclpy  # All imports explicit
-from rclpy.node import Node
-
-class ExampleNode(Node):
-    """Clear docstring explaining purpose."""
-
-    def __init__(self):
-        super().__init__('example_node')
-        self.get_logger().info('Node started')  # Observable behavior
-
-    def example_method(self):
-        """Method with clear purpose and error handling."""
-        try:
-            # Implementation with comments for learning
-            pass
-        except Exception as e:
-            self.get_logger().error(f'Error: {e}')
-
-def main(args=None):
-    rclpy.init(args=args)
-    node = ExampleNode()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
-
-if __name__ == '__main__':
-    main()
-```
+**Rationale**: Comprehensive documentation enables independent learning, reduces support burden, and demonstrates professional communication skills. Documentation is code for humans.
 
 ## Development Workflow
 
-### Spec-Driven Development (SpecKitPlus)
+### Specification-Driven Development
 
-All content development follows this workflow:
+All development MUST follow the SpecKitPlus methodology:
 
-1. **Specification** (`/sp.specify`): Define chapter requirements and scope
-2. **Planning** (`/sp.plan`): Design chapter structure and content outline
-3. **Task Generation** (`/sp.tasks`): Break down into actionable tasks
-4. **Implementation** (`/sp.implement`): Generate content following validated structure
-5. **Validation**: Run automated checks (structure, code, links, diagrams)
-6. **Certification**: Mark chapter as complete only after all gates pass
+1. **Spec is Law**: All features MUST have approved specifications before implementation
+2. **Structure First, Content Second**: Validate structure before generating content
+3. **Deterministic Output**: Same specification MUST produce consistent results
+4. **Module-Based Thinking**: Work within defined module boundaries with explicit dependencies
 
-### Quality Enforcement
+### Quality Gates
 
-- **Pre-commit**: Structure validation, code linting, link checking
-- **Pre-merge**: Full chapter validation, cross-reference checking
-- **Pre-publish**: End-to-end testing, bilingual readiness check
+Before merging any code:
 
-### Complexity Justification
+- [ ] All tests MUST pass (unit + integration)
+- [ ] Code coverage MUST meet 80% minimum threshold
+- [ ] Linting MUST pass with zero errors
+- [ ] Security scan MUST show no high/critical vulnerabilities
+- [ ] Documentation MUST be updated to reflect changes
+- [ ] Performance benchmarks MUST not regress
+- [ ] Code review MUST be approved by at least one maintainer
 
-If violating simplicity principles (e.g., combining topics, exceeding scope):
+## Technology Standards
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [Specific violation] | [Concrete justification] | [Why simpler approach insufficient] |
+### Required Stack
+
+- **Language**: Python 3.11+
+- **Web Framework**: FastAPI 0.100+
+- **Documentation**: Docusaurus 3.0+
+- **Testing**: pytest 7.0+, pytest-cov
+- **Linting**: flake8, pylint, black (formatter)
+- **Type Checking**: mypy
+- **Deployment**: Docker, GitHub Actions
+- **Monitoring**: Prometheus, Grafana (production)
+
+### Platform Requirements
+
+- **OS**: Ubuntu 22.04 LTS (development and production)
+- **Node.js**: 18.0+ (for Docusaurus)
+- **Database**: PostgreSQL 15+ (if persistence required)
+- **Cache**: Redis 7+ (if caching required)
 
 ## Governance
 
 ### Amendment Process
 
-1. Propose amendment with rationale and impact analysis
-2. Update constitution with version bump (MAJOR/MINOR/PATCH)
-3. Propagate changes to dependent templates (plan, spec, tasks)
-4. Document in Sync Impact Report
-5. Create ADR for significant governance changes
-
-### Versioning Policy
-
-- **MAJOR**: Backward-incompatible changes (e.g., removing required sections)
-- **MINOR**: New principles or materially expanded guidance (e.g., new quality gates)
-- **PATCH**: Clarifications, wording improvements, typo fixes
+1. Proposed amendments MUST be documented with rationale and impact analysis
+2. Amendments MUST be reviewed and approved by project maintainers
+3. Version MUST be incremented following semantic versioning:
+   - **MAJOR**: Backward incompatible governance/principle changes
+   - **MINOR**: New principles or materially expanded guidance
+   - **PATCH**: Clarifications, wording fixes, non-semantic refinements
+4. All dependent templates MUST be updated to reflect amendments
+5. Migration plan MUST be provided for breaking changes
 
 ### Compliance Review
 
-- All PRs MUST verify compliance with constitution principles
-- Chapter certification MUST validate against all quality gates
-- Complexity violations MUST be justified in writing
-- Use CLAUDE.md for runtime development guidance
+- All pull requests MUST verify compliance with constitution principles
+- Complexity MUST be justified in plan.md Complexity Tracking section
+- Violations MUST be documented with rationale for why simpler alternatives were rejected
+- Constitution supersedes all other practices and guidelines
 
-**Version**: 2.1.0 | **Ratified**: 2026-01-13 | **Last Amended**: 2026-01-14
+### Enforcement
+
+- CI/CD pipeline MUST enforce quality gates automatically
+- Code reviews MUST verify architectural compliance
+- Security scans MUST run on every commit
+- Performance tests MUST run before production deployment
+- Non-compliance MUST block merges until resolved
+
+**Version**: 3.0.0 | **Ratified**: 2026-01-14 | **Last Amended**: 2026-01-14

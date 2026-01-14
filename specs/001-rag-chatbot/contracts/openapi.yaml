@@ -1,0 +1,461 @@
+openapi: 3.0.3
+info:
+  title: RAG Chatbot API
+  description: |
+    REST API for the Physical AI Textbook RAG (Retrieval-Augmented Generation) chatbot.
+
+    This API enables students to ask questions about textbook content and receive accurate answers
+    with source citations. Supports two query modes: full-book RAG and selected-text context.
+
+    **Features:**
+    - Fast responses (<2 seconds for 95% of queries)
+    - Source citations with chapter links
+    - Session-based chat history
+    - Rate limiting (60 requests/minute per IP)
+    - CORS enabled for Vercel frontend
+
+    **Authentication:** Not required for MVP (anonymous sessions)
+  version: 1.0.0
+  contact:
+    name: API Support
+    url: https://github.com/your-username/ai-book
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://api.example.com/v1
+    description: Production server (Railway/Render)
+  - url: http://localhost:8000/v1
+    description: Local development server
+
+tags:
+  - name: chat
+    description: Chat operations
+  - name: health
+    description: Health check operations
+
+paths:
+  /chat:
+    post:
+      tags:
+        - chat
+      summary: Send a chat message (full-book RAG mode)
+      description: |
+        Submit a question about textbook content and receive an answer with source citations.
+        Uses full-book RAG mode with vector search across all chapters.
+
+        **Rate Limit:** 60 requests per minute per IP
+
+        **Response Time:** <2 seconds for 95% of queries
+      operationId: sendChatMessage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+            examples:
+              newSession:
+                summary: New session
+                value:
+                  session_id: null
+                  question: "What is ROS 2?"
+                  selected_text: null
+                  language: "en"
+              existingSession:
+                summary: Existing session
+                value:
+                  session_id: "660e8400-e29b-41d4-a716-446655440001"
+                  question: "How does it differ from ROS 1?"
+                  selected_text: null
+                  language: "en"
+      responses:
+        '200':
+          description: Successful response with answer and sources
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+              examples:
+                withSources:
+                  summary: Answer with sources
+                  value:
+                    session_id: "660e8400-e29b-41d4-a716-446655440001"
+                    message_id: "550e8400-e29b-41d4-a716-446655440000"
+                    answer: "ROS 2 (Robot Operating System 2) is a set of software libraries and tools for building robot applications. It's the next generation of ROS, designed with improved real-time performance, security, and multi-platform support."
+                    sources:
+                      - chunk_id: "770e8400-e29b-41d4-a716-446655440002"
+                        chapter_name: "Chapter 2: ROS 2 Architecture"
+                        section_title: "Introduction to ROS 2"
+                        page_url: "https://textbook.example.com/chapters/chapter-02-ros2-architecture"
+                        relevance_score: 0.89
+                        excerpt: "ROS 2 is a set of software libraries and tools for building robot applications..."
+                    mode: "full_book"
+                    processing_time_ms: 1450
+                noSources:
+                  summary: No sources found
+                  value:
+                    session_id: "660e8400-e29b-41d4-a716-446655440001"
+                    message_id: "550e8400-e29b-41d4-a716-446655440001"
+                    answer: "I couldn't find information about this topic in the textbook. Could you try rephrasing your question or asking about a different topic?"
+                    sources: []
+                    mode: "full_book"
+                    processing_time_ms: 850
+        '400':
+          description: Invalid request (validation error)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                emptyQuestion:
+                  summary: Empty question
+                  value:
+                    error_code: "VALIDATION_ERROR"
+                    message: "Question cannot be empty"
+                    details:
+                      field: "question"
+                      constraint: "min_length"
+                    timestamp: "2026-01-14T10:35:00Z"
+                questionTooLong:
+                  summary: Question too long
+                  value:
+                    error_code: "VALIDATION_ERROR"
+                    message: "Question exceeds maximum length of 1000 characters"
+                    details:
+                      field: "question"
+                      constraint: "max_length"
+                      current_length: 1250
+                    timestamp: "2026-01-14T10:35:00Z"
+        '429':
+          description: Rate limit exceeded
+          headers:
+            Retry-After:
+              description: Seconds until rate limit resets
+              schema:
+                type: integer
+                example: 60
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error_code: "RATE_LIMIT_EXCEEDED"
+                message: "Too many requests. Please try again in 60 seconds."
+                details:
+                  limit: 60
+                  window: "1 minute"
+                timestamp: "2026-01-14T10:35:00Z"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                vectorSearchError:
+                  summary: Vector search failed
+                  value:
+                    error_code: "VECTOR_SEARCH_FAILED"
+                    message: "Unable to search textbook content. Please try again."
+                    details: null
+                    timestamp: "2026-01-14T10:35:00Z"
+                llmError:
+                  summary: LLM generation failed
+                  value:
+                    error_code: "LLM_ERROR"
+                    message: "Unable to generate response. Please try again."
+                    details: null
+                    timestamp: "2026-01-14T10:35:00Z"
+
+  /chat/selected-text:
+    post:
+      tags:
+        - chat
+      summary: Send a chat message (selected-text context mode)
+      description: |
+        Submit a question about selected text and receive a focused answer.
+        Uses selected-text context mode without vector search.
+
+        **Rate Limit:** 60 requests per minute per IP
+
+        **Response Time:** <2 seconds for 95% of queries
+      operationId: sendChatMessageWithContext
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+            example:
+              session_id: "660e8400-e29b-41d4-a716-446655440001"
+              question: "Explain this in simpler terms"
+              selected_text: "ROS 2 uses a Data Distribution Service (DDS) middleware for communication between nodes. DDS provides real-time, scalable, and reliable data exchange."
+              language: "en"
+      responses:
+        '200':
+          description: Successful response with focused answer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+              example:
+                session_id: "660e8400-e29b-41d4-a716-446655440001"
+                message_id: "550e8400-e29b-41d4-a716-446655440002"
+                answer: "In simpler terms: ROS 2 uses a special communication system called DDS. Think of DDS as a postal service that delivers messages between different parts of your robot program. It's designed to be fast, reliable, and can handle many messages at once."
+                sources: []
+                mode: "selected_text"
+                processing_time_ms: 1200
+        '400':
+          description: Invalid request (validation error)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error_code: "VALIDATION_ERROR"
+                message: "Selected text is required for this endpoint"
+                details:
+                  field: "selected_text"
+                  constraint: "required"
+                timestamp: "2026-01-14T10:35:00Z"
+        '429':
+          $ref: '#/paths/~1chat/post/responses/429'
+        '500':
+          $ref: '#/paths/~1chat/post/responses/500'
+
+  /health:
+    get:
+      tags:
+        - health
+      summary: Health check endpoint
+      description: |
+        Check API health status and dependencies.
+
+        **No rate limiting** - can be called frequently for monitoring.
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: "healthy"
+                timestamp: "2026-01-14T10:35:00Z"
+                version: "1.0.0"
+                dependencies:
+                  qdrant: "connected"
+                  neon: "connected"
+                  openai: "connected"
+        '503':
+          description: Service is unhealthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: "unhealthy"
+                timestamp: "2026-01-14T10:35:00Z"
+                version: "1.0.0"
+                dependencies:
+                  qdrant: "disconnected"
+                  neon: "connected"
+                  openai: "connected"
+
+components:
+  schemas:
+    ChatRequest:
+      type: object
+      required:
+        - question
+      properties:
+        session_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: Existing session ID (null for new session)
+          example: "660e8400-e29b-41d4-a716-446655440001"
+        question:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: User question about textbook content
+          example: "What is ROS 2?"
+        selected_text:
+          type: string
+          nullable: true
+          maxLength: 5000
+          description: Selected text for context (required for /chat/selected-text endpoint)
+          example: null
+        language:
+          type: string
+          enum: [en, ur]
+          default: en
+          description: Preferred response language (P4 feature)
+          example: "en"
+
+    ChatResponse:
+      type: object
+      required:
+        - session_id
+        - message_id
+        - answer
+        - sources
+        - mode
+        - processing_time_ms
+      properties:
+        session_id:
+          type: string
+          format: uuid
+          description: Session identifier
+          example: "660e8400-e29b-41d4-a716-446655440001"
+        message_id:
+          type: string
+          format: uuid
+          description: New message identifier
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        answer:
+          type: string
+          description: Assistant response
+          example: "ROS 2 (Robot Operating System 2) is a set of software libraries..."
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceCitation'
+          description: Source citations (empty for selected-text mode or no sources found)
+        mode:
+          type: string
+          enum: [full_book, selected_text]
+          description: Query mode used
+          example: "full_book"
+        processing_time_ms:
+          type: integer
+          minimum: 0
+          description: Response generation time in milliseconds
+          example: 1450
+
+    SourceCitation:
+      type: object
+      required:
+        - chunk_id
+        - chapter_name
+        - page_url
+        - relevance_score
+        - excerpt
+      properties:
+        chunk_id:
+          type: string
+          format: uuid
+          description: Reference to document chunk
+          example: "770e8400-e29b-41d4-a716-446655440002"
+        chapter_name:
+          type: string
+          description: Chapter title
+          example: "Chapter 2: ROS 2 Architecture"
+        section_title:
+          type: string
+          nullable: true
+          description: Section heading
+          example: "Introduction to ROS 2"
+        page_url:
+          type: string
+          format: uri
+          description: Full URL to source page
+          example: "https://textbook.example.com/chapters/chapter-02-ros2-architecture"
+        relevance_score:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Similarity score (0.0-1.0)
+          example: 0.89
+        excerpt:
+          type: string
+          minLength: 10
+          maxLength: 200
+          description: Relevant text excerpt
+          example: "ROS 2 is a set of software libraries and tools for building robot applications..."
+
+    ErrorResponse:
+      type: object
+      required:
+        - error_code
+        - message
+        - timestamp
+      properties:
+        error_code:
+          type: string
+          description: Machine-readable error code
+          example: "VALIDATION_ERROR"
+          enum:
+            - VALIDATION_ERROR
+            - RATE_LIMIT_EXCEEDED
+            - VECTOR_SEARCH_FAILED
+            - LLM_ERROR
+            - DATABASE_ERROR
+            - INTERNAL_ERROR
+        message:
+          type: string
+          description: User-friendly error message
+          example: "Question cannot be empty"
+        details:
+          type: object
+          nullable: true
+          description: Additional error details
+          additionalProperties: true
+        timestamp:
+          type: string
+          format: date-time
+          description: Error timestamp (UTC)
+          example: "2026-01-14T10:35:00Z"
+
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - timestamp
+        - version
+        - dependencies
+      properties:
+        status:
+          type: string
+          enum: [healthy, unhealthy]
+          description: Overall service health status
+          example: "healthy"
+        timestamp:
+          type: string
+          format: date-time
+          description: Health check timestamp (UTC)
+          example: "2026-01-14T10:35:00Z"
+        version:
+          type: string
+          description: API version
+          example: "1.0.0"
+        dependencies:
+          type: object
+          description: Dependency health status
+          properties:
+            qdrant:
+              type: string
+              enum: [connected, disconnected]
+              example: "connected"
+            neon:
+              type: string
+              enum: [connected, disconnected]
+              example: "connected"
+            openai:
+              type: string
+              enum: [connected, disconnected]
+              example: "connected"
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT authentication (P4 feature - not implemented in MVP)
+
+security: []  # No authentication required for MVP

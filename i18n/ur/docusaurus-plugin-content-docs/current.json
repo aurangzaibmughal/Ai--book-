@@ -3,16 +3,84 @@
     "message": "اگلا",
     "description": "The label for version current"
   },
-  "sidebar.tutorialSidebar.category.Chapter 1: Introduction": {
-    "message": "باب 1: تعارف",
-    "description": "The label for category 'Chapter 1: Introduction' in sidebar 'tutorialSidebar'"
+  "sidebar.tutorialSidebar.category.Module 1: ROS 2 Fundamentals": {
+    "message": "ماڈیول 1: ROS 2 بنیادی باتیں",
+    "description": "The label for category Module 1: ROS 2 Fundamentals in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 1: Introduction to Physical AI": {
+    "message": "باب 1: فزیکل AI کا تعارف",
+    "description": "The label for category Chapter 1: Introduction to Physical AI in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 2: ROS 2 Architecture": {
+    "message": "باب 2: ROS 2 فن تعمیر",
+    "description": "The label for category Chapter 2: ROS 2 Architecture in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 3: ROS 2 Communication Patterns": {
+    "message": "باب 3: ROS 2 مواصلاتی نمونے",
+    "description": "The label for category Chapter 3: ROS 2 Communication Patterns in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 4: ROS 2 Workspace & Build System": {
+    "message": "باب 4: ROS 2 ورک اسپیس اور بلڈ سسٹم",
+    "description": "The label for category Chapter 4: ROS 2 Workspace & Build System in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 5: URDF & Robot Modeling": {
+    "message": "باب 5: URDF اور روبوٹ ماڈلنگ",
+    "description": "The label for category Chapter 5: URDF & Robot Modeling in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 6: ROS 2 Control": {
+    "message": "باب 6: ROS 2 کنٹرول",
+    "description": "The label for category Chapter 6: ROS 2 Control in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Module 2: Simulation": {
+    "message": "ماڈیول 2: سمیولیشن",
+    "description": "The label for category Module 2: Simulation in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 7: Gazebo Simulation": {
+    "message": "باب 7: Gazebo سمیولیشن",
+    "description": "The label for category Chapter 7: Gazebo Simulation in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 8: Unity Simulation": {
+    "message": "باب 8: Unity سمیولیشن",
+    "description": "The label for category Chapter 8: Unity Simulation in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Module 3: NVIDIA Isaac": {
+    "message": "ماڈیول 3: NVIDIA Isaac",
+    "description": "The label for category Module 3: NVIDIA Isaac in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 9: Isaac Sim Introduction": {
+    "message": "باب 9: Isaac Sim کا تعارف",
+    "description": "The label for category Chapter 9: Isaac Sim Introduction in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 10: Isaac Manipulation": {
+    "message": "باب 10: Isaac Manipulation",
+    "description": "The label for category Chapter 10: Isaac Manipulation in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 11: Isaac Locomotion": {
+    "message": "باب 11: Isaac Locomotion",
+    "description": "The label for category Chapter 11: Isaac Locomotion in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Module 4: Vision-Language-Action": {
+    "message": "ماڈیول 4: Vision-Language-Action",
+    "description": "The label for category Module 4: Vision-Language-Action in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 12: VLA Models": {
+    "message": "باب 12: VLA ماڈلز",
+    "description": "The label for category Chapter 12: VLA Models in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 13: VLA Training": {
+    "message": "باب 13: VLA ٹریننگ",
+    "description": "The label for category Chapter 13: VLA Training in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Chapter 14: VLA Deployment": {
+    "message": "باب 14: VLA تعیناتی",
+    "description": "The label for category Chapter 14: VLA Deployment in sidebar tutorialSidebar"
   },
   "sidebar.tutorialSidebar.link.Introduction": {
     "message": "تعارف",
     "description": "The label for link Introduction in sidebar tutorialSidebar"
   },
-  "sidebar.tutorialSidebar.link.GitHub Pages پر تعیناتی کی گائیڈ": {
+  "sidebar.tutorialSidebar.link.Deployment Guide": {
     "message": "تعیناتی کی گائیڈ",
-    "description": "The label for link deployment-guide in sidebar tutorialSidebar"
+    "description": "The label for link Deployment Guide in sidebar tutorialSidebar"
   }
 }

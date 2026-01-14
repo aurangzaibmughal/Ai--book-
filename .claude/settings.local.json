@@ -49,7 +49,14 @@
       "Bash(ls:*)",
       "Bash(git branch:*)",
       "Bash(git --version)",
-      "Bash(git mv docs/chapters/chapter-03-ros2-workspace docs/chapters/chapter-03-ros2-communication-patterns)"
+      "Bash(git mv docs/chapters/chapter-03-ros2-workspace docs/chapters/chapter-03-ros2-communication-patterns)",
+      "Bash(git mv:*)",
+      "Bash(.specify/scripts/bash/create-phr.sh:*)",
+      "Skill(sp.plan)",
+      "Bash(python -m pip install:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)"
     ]
   }
 }

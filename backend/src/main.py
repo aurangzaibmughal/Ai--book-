@@ -1,87 +1,143 @@
-"""
-FastAPI application entry point for the robotics textbook backend.
-Provides RAG chatbot and progress tracking APIs.
+"""FastAPI application entry point for the RAG chatbot backend.
+
+This module initializes the FastAPI application, configures middleware,
+and registers routers.
 """
 
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
+from datetime import datetime
 import logging
 
-from src.config import settings
+from src.core.config import settings
+from src.core.exceptions import ChatbotException
+from src.api.middleware.cors import setup_cors
+from src.api.middleware.rate_limit import setup_rate_limiting
+from src.api.routers import health, chat
 
 # Configure logging
 logging.basicConfig(
-    level=getattr(logging, settings.log_level),
+    level=getattr(logging, settings.log_level.upper()),
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
 
-# Create FastAPI application
+# Initialize FastAPI application
 app = FastAPI(
-    title="Robotics Textbook API",
-    description="RAG-powered AI assistant and progress tracking for Physical AI & Humanoid Robotics textbook",
-    version="1.0.0",
-    docs_url=f"{settings.api_v1_prefix}/docs",
-    redoc_url=f"{settings.api_v1_prefix}/redoc",
-    openapi_url=f"{settings.api_v1_prefix}/openapi.json"
+    title="RAG Chatbot API",
+    description="REST API for the Physical AI Textbook RAG chatbot",
+    version=settings.api_version,
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json"
 )
 
-# Configure CORS
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.cors_origins_list,
-    allow_credentials=settings.cors_allow_credentials,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# Setup middleware
+setup_cors(app)
+setup_rate_limiting(app)
 
 
-@app.get("/")
-async def root():
-    """Root endpoint - API health check."""
-    return {
-        "message": "Robotics Textbook API",
-        "version": "1.0.0",
-        "status": "healthy",
-        "docs": f"{settings.api_v1_prefix}/docs"
+# Exception handlers
+@app.exception_handler(ChatbotException)
+async def chatbot_exception_handler(
+    request: Request,
+    exc: ChatbotException
+) -> JSONResponse:
+    """Handle custom chatbot exceptions.
+
+    Args:
+        request: FastAPI request object
+        exc: Chatbot exception instance
+
+    Returns:
+        JSONResponse: Error response with appropriate status code
+    """
+    logger.error(
+        f"ChatbotException: {exc.error_code} - {exc.message}",
+        extra={"details": exc.details}
+    )
+
+    # Map error codes to HTTP status codes
+    status_code_map = {
+        "VALIDATION_ERROR": status.HTTP_400_BAD_REQUEST,
+        "RATE_LIMIT_EXCEEDED": status.HTTP_429_TOO_MANY_REQUESTS,
+        "VECTOR_SEARCH_FAILED": status.HTTP_500_INTERNAL_SERVER_ERROR,
+        "LLM_ERROR": status.HTTP_500_INTERNAL_SERVER_ERROR,
+        "DATABASE_ERROR": status.HTTP_500_INTERNAL_SERVER_ERROR,
     }
 
-
-@app.get("/health")
-async def health_check():
-    """Health check endpoint."""
-    return {
-        "status": "healthy",
-        "environment": settings.environment
-    }
-
-
-@app.exception_handler(Exception)
-async def global_exception_handler(request, exc):
-    """Global exception handler for unhandled errors."""
-    logger.error(f"Unhandled exception: {exc}", exc_info=True)
     return JSONResponse(
-        status_code=500,
+        status_code=status_code_map.get(
+            exc.error_code,
+            status.HTTP_500_INTERNAL_SERVER_ERROR
+        ),
         content={
-            "error": "internal_server_error",
-            "message": "An unexpected error occurred",
-            "details": str(exc) if settings.debug else None
+            "error_code": exc.error_code,
+            "message": exc.message,
+            "details": exc.details,
+            "timestamp": datetime.utcnow().isoformat() + "Z"
         }
     )
 
 
-# TODO: Add API routers
-# from src.api import chatbot, progress
-# app.include_router(chatbot.router, prefix=settings.api_v1_prefix, tags=["chat"])
-# app.include_router(progress.router, prefix=settings.api_v1_prefix, tags=["progress"])
+@app.exception_handler(Exception)
+async def general_exception_handler(
+    request: Request,
+    exc: Exception
+) -> JSONResponse:
+    """Handle unexpected exceptions.
 
+    Args:
+        request: FastAPI request object
+        exc: Exception instance
 
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(
-        "src.main:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=settings.debug
+    Returns:
+        JSONResponse: Generic error response
+    """
+    logger.exception(f"Unexpected error: {str(exc)}")
+
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={
+            "error_code": "INTERNAL_ERROR",
+            "message": "An unexpected error occurred. Please try again.",
+            "details": {},
+            "timestamp": datetime.utcnow().isoformat() + "Z"
+        }
     )
+
+
+# Register routers
+app.include_router(health.router)
+app.include_router(chat.router)
+
+
+@app.get("/", include_in_schema=False)
+async def root() -> dict:
+    """Root endpoint redirect to API documentation.
+
+    Returns:
+        dict: Welcome message with links to documentation
+    """
+    return {
+        "message": "RAG Chatbot API",
+        "version": settings.api_version,
+        "docs": "/docs",
+        "health": "/v1/health"
+    }
+
+
+# Startup event
+@app.on_event("startup")
+async def startup_event() -> None:
+    """Execute startup tasks."""
+    logger.info(f"Starting RAG Chatbot API v{settings.api_version}")
+    logger.info(f"Environment: {settings.environment}")
+    logger.info(f"CORS origins: {settings.cors_origins_list}")
+
+
+# Shutdown event
+@app.on_event("shutdown")
+async def shutdown_event() -> None:
+    """Execute shutdown tasks."""
+    logger.info("Shutting down RAG Chatbot API")
