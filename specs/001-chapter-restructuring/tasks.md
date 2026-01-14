@@ -29,13 +29,13 @@ description: "Task list for chapter restructuring implementation"
 
 **Purpose**: Project initialization and backup before restructuring
 
-- [ ] T001 Create backup branch for rollback safety: `git branch backup-before-restructuring`
-- [ ] T002 [P] Verify Node.js 18.0+ installed: `node --version`
-- [ ] T003 [P] Verify npm dependencies installed: `npm install`
-- [ ] T004 [P] Verify git is available: `git --version`
-- [ ] T005 [P] Verify ripgrep installed for link discovery: `rg --version` (or install if missing)
-- [ ] T006 Run baseline build to ensure starting point is valid: `npm run build`
-- [ ] T007 Document current chapter structure: `ls -la docs/chapters/ > pre-restructure-snapshot.txt`
+- [X] T001 Create backup branch for rollback safety: `git branch backup-before-restructuring`
+- [X] T002 [P] Verify Node.js 18.0+ installed: `node --version`
+- [X] T003 [P] Verify npm dependencies installed: `npm install`
+- [X] T004 [P] Verify git is available: `git --version`
+- [X] T005 [P] Verify ripgrep installed for link discovery: `rg --version` (or install if missing)
+- [X] T006 Run baseline build to ensure starting point is valid: `npm run build`
+- [X] T007 Document current chapter structure: `ls -la docs/chapters/ > pre-restructure-snapshot.txt`
 
 ---
 
@@ -45,12 +45,12 @@ description: "Task list for chapter restructuring implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Create structure validation script in `scripts/validate-chapter-structure.sh` to check all chapters have 7 required files
-- [ ] T009 [P] Create link discovery script in `scripts/find-chapter-links.sh` using ripgrep to find all chapter references
-- [ ] T010 [P] Create cross-reference update helper in `scripts/update-chapter-refs.sh` for batch link updates
-- [ ] T011 Run structure validation on existing chapters: `bash scripts/validate-chapter-structure.sh`
-- [ ] T012 Run link discovery to catalog all current chapter references: `bash scripts/find-chapter-links.sh > chapter-links-baseline.txt`
-- [ ] T013 Verify Chapter 2 certification status (must remain 100% certified): Check `docs/chapters/chapter-02-ros2-architecture/` for completeness
+- [X] T008 Create structure validation script in `scripts/validate-chapter-structure.sh` to check all chapters have 7 required files
+- [X] T009 [P] Create link discovery script in `scripts/find-chapter-links.sh` using ripgrep to find all chapter references
+- [X] T010 [P] Create cross-reference update helper in `scripts/update-chapter-refs.sh` for batch link updates
+- [X] T011 Run structure validation on existing chapters: `bash scripts/validate-chapter-structure.sh`
+- [X] T012 Run link discovery to catalog all current chapter references: `bash scripts/find-chapter-links.sh > chapter-links-baseline.txt`
+- [X] T013 Verify Chapter 2 certification status (must remain 100% certified): Check `docs/chapters/chapter-02-ros2-architecture/` for completeness
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -64,20 +64,20 @@ description: "Task list for chapter restructuring implementation"
 
 ### Implementation for User Story 1
 
-- [ ] T014 [US1] Rename Chapter 3 directory using git mv: `git mv docs/chapters/chapter-03-ros2-workspace docs/chapters/chapter-03-ros2-communication-patterns`
-- [ ] T015 [P] [US1] Update title in index.md: `docs/chapters/chapter-03-ros2-communication-patterns/index.md` (change to "ROS 2 Communication Patterns")
-- [ ] T016 [P] [US1] Update title in learning-objectives.md: `docs/chapters/chapter-03-ros2-communication-patterns/learning-objectives.md`
-- [ ] T017 [P] [US1] Update title in concepts.md: `docs/chapters/chapter-03-ros2-communication-patterns/concepts.md`
-- [ ] T018 [P] [US1] Update title in hands-on-lab.md: `docs/chapters/chapter-03-ros2-communication-patterns/hands-on-lab.md`
-- [ ] T019 [P] [US1] Update title in exercises.md: `docs/chapters/chapter-03-ros2-communication-patterns/exercises.md`
-- [ ] T020 [P] [US1] Update title in quiz.md: `docs/chapters/chapter-03-ros2-communication-patterns/quiz.md`
-- [ ] T021 [P] [US1] Update title in faqs.md: `docs/chapters/chapter-03-ros2-communication-patterns/faqs.md`
-- [ ] T022 [US1] Find all incoming cross-references to Chapter 3: `rg 'chapter-03-ros2-workspace' docs/chapters/ --type md -l`
-- [ ] T023 [US1] Update cross-references in all files found (replace `chapter-03-ros2-workspace` with `chapter-03-ros2-communication-patterns`)
-- [ ] T024 [US1] Update Chapter 3 navigation entry in `sidebars.js` (change label to "Chapter 3: ROS 2 Communication Patterns" and path to `chapters/chapter-03-ros2-communication-patterns/index`)
-- [ ] T025 [US1] Run build validation to check for broken links: `npm run build`
-- [ ] T026 [US1] Verify git history preserved: `git log --follow --oneline docs/chapters/chapter-03-ros2-communication-patterns/concepts.md`
-- [ ] T027 [US1] Commit User Story 1 changes: `git add . && git commit -m "feat(US1): rename Chapter 3 to Communication Patterns"`
+- [X] T014 [US1] Rename Chapter 3 directory using git mv: `git mv docs/chapters/chapter-03-ros2-workspace docs/chapters/chapter-03-ros2-communication-patterns`
+- [X] T015 [P] [US1] Update title in index.md: `docs/chapters/chapter-03-ros2-communication-patterns/index.md` (change to "ROS 2 Communication Patterns")
+- [X] T016 [P] [US1] Update title in learning-objectives.md: `docs/chapters/chapter-03-ros2-communication-patterns/learning-objectives.md`
+- [X] T017 [P] [US1] Update title in concepts.md: `docs/chapters/chapter-03-ros2-communication-patterns/concepts.md`
+- [X] T018 [P] [US1] Update title in hands-on-lab.md: `docs/chapters/chapter-03-ros2-communication-patterns/hands-on-lab.md`
+- [X] T019 [P] [US1] Update title in exercises.md: `docs/chapters/chapter-03-ros2-communication-patterns/exercises.md`
+- [X] T020 [P] [US1] Update title in quiz.md: `docs/chapters/chapter-03-ros2-communication-patterns/quiz.md`
+- [X] T021 [P] [US1] Update title in faqs.md: `docs/chapters/chapter-03-ros2-communication-patterns/faqs.md`
+- [X] T022 [US1] Find all incoming cross-references to Chapter 3: `rg 'chapter-03-ros2-workspace' docs/chapters/ --type md -l`
+- [X] T023 [US1] Update cross-references in all files found (replace `chapter-03-ros2-workspace` with `chapter-03-ros2-communication-patterns`)
+- [X] T024 [US1] Update Chapter 3 navigation entry in `sidebars.js` (change label to "Chapter 3: ROS 2 Communication Patterns" and path to `chapters/chapter-03-ros2-communication-patterns/index`)
+- [X] T025 [US1] Run build validation to check for broken links: `npm run build`
+- [X] T026 [US1] Verify git history preserved: `git log --follow --oneline docs/chapters/chapter-03-ros2-communication-patterns/concepts.md`
+- [X] T027 [US1] Commit User Story 1 changes: `git add . && git commit -m "feat(US1): rename Chapter 3 to Communication Patterns"`
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -91,23 +91,23 @@ description: "Task list for chapter restructuring implementation"
 
 ### Implementation for User Story 2
 
-- [ ] T028 [US2] Create Chapter 4 directory: `mkdir -p docs/chapters/chapter-04-ros2-workspace-build-system`
-- [ ] T029 [P] [US2] Create index.md with chapter overview in `docs/chapters/chapter-04-ros2-workspace-build-system/index.md`
-- [ ] T030 [P] [US2] Create learning-objectives.md with 3-5 measurable objectives using Bloom's taxonomy in `docs/chapters/chapter-04-ros2-workspace-build-system/learning-objectives.md`
-- [ ] T031 [US2] Create concepts.md with 600+ lines covering workspace anatomy, colcon, packages in `docs/chapters/chapter-04-ros2-workspace-build-system/concepts.md`
-- [ ] T032 [US2] Add Mermaid diagram of workspace structure to concepts.md (src/, build/, install/, log/ directories)
-- [ ] T033 [US2] Create code-examples.md with workspace creation commands, package.xml templates, CMakeLists.txt examples in `docs/chapters/chapter-04-ros2-workspace-build-system/code-examples.md`
-- [ ] T034 [US2] Create hands-on-lab.md with step-by-step workspace creation (5+ steps with expected outputs) in `docs/chapters/chapter-04-ros2-workspace-build-system/hands-on-lab.md`
-- [ ] T035 [P] [US2] Create exercises.md with beginner/intermediate/advanced problems in `docs/chapters/chapter-04-ros2-workspace-build-system/exercises.md`
-- [ ] T036 [P] [US2] Create quiz.md with 5-10 questions and explanations in `docs/chapters/chapter-04-ros2-workspace-build-system/quiz.md`
-- [ ] T037 [P] [US2] Create faqs.md in Q&A format (RAG-ready) in `docs/chapters/chapter-04-ros2-workspace-build-system/faqs.md`
-- [ ] T038 [US2] Test all code examples in hands-on-lab.md and code-examples.md (verify commands execute successfully)
-- [ ] T039 [US2] Validate no placeholder text exists: `grep -i "TODO\|placeholder\|coming soon" docs/chapters/chapter-04-ros2-workspace-build-system/*.md`
-- [ ] T040 [US2] Verify concepts.md has 600+ lines: `wc -l docs/chapters/chapter-04-ros2-workspace-build-system/concepts.md`
-- [ ] T041 [US2] Add Chapter 4 navigation entry to `sidebars.js` at position 4 (label: "Chapter 4: ROS 2 Workspace & Build System", path: `chapters/chapter-04-ros2-workspace-build-system/index`)
-- [ ] T042 [US2] Run structure validation on Chapter 4: `bash scripts/validate-chapter-structure.sh docs/chapters/chapter-04-ros2-workspace-build-system/`
-- [ ] T043 [US2] Run build validation: `npm run build`
-- [ ] T044 [US2] Commit User Story 2 changes: `git add . && git commit -m "feat(US2): create Chapter 4 Workspace & Build System"`
+- [X] T028 [US2] Create Chapter 4 directory: `mkdir -p docs/chapters/chapter-04-ros2-workspace-build-system`
+- [X] T029 [P] [US2] Create index.md with chapter overview in `docs/chapters/chapter-04-ros2-workspace-build-system/index.md`
+- [X] T030 [P] [US2] Create learning-objectives.md with 3-5 measurable objectives using Bloom's taxonomy in `docs/chapters/chapter-04-ros2-workspace-build-system/learning-objectives.md`
+- [X] T031 [US2] Create concepts.md with 600+ lines covering workspace anatomy, colcon, packages in `docs/chapters/chapter-04-ros2-workspace-build-system/concepts.md`
+- [X] T032 [US2] Add Mermaid diagram of workspace structure to concepts.md (src/, build/, install/, log/ directories)
+- [X] T033 [US2] Create code-examples.md with workspace creation commands, package.xml templates, CMakeLists.txt examples in `docs/chapters/chapter-04-ros2-workspace-build-system/code-examples.md`
+- [X] T034 [US2] Create hands-on-lab.md with step-by-step workspace creation (5+ steps with expected outputs) in `docs/chapters/chapter-04-ros2-workspace-build-system/hands-on-lab.md`
+- [X] T035 [P] [US2] Create exercises.md with beginner/intermediate/advanced problems in `docs/chapters/chapter-04-ros2-workspace-build-system/exercises.md`
+- [X] T036 [P] [US2] Create quiz.md with 5-10 questions and explanations in `docs/chapters/chapter-04-ros2-workspace-build-system/quiz.md`
+- [X] T037 [P] [US2] Create faqs.md in Q&A format (RAG-ready) in `docs/chapters/chapter-04-ros2-workspace-build-system/faqs.md`
+- [X] T038 [US2] Test all code examples in hands-on-lab.md and code-examples.md (verify commands execute successfully)
+- [X] T039 [US2] Validate no placeholder text exists: `grep -i "TODO\|placeholder\|coming soon" docs/chapters/chapter-04-ros2-workspace-build-system/*.md`
+- [X] T040 [US2] Verify concepts.md has 600+ lines: `wc -l docs/chapters/chapter-04-ros2-workspace-build-system/concepts.md`
+- [X] T041 [US2] Add Chapter 4 navigation entry to `sidebars.js` at position 4 (label: "Chapter 4: ROS 2 Workspace & Build System", path: `chapters/chapter-04-ros2-workspace-build-system/index`)
+- [X] T042 [US2] Run structure validation on Chapter 4: `bash scripts/validate-chapter-structure.sh docs/chapters/chapter-04-ros2-workspace-build-system/`
+- [X] T043 [US2] Run build validation: `npm run build`
+- [X] T044 [US2] Commit User Story 2 changes: `git add . && git commit -m "feat(US2): create Chapter 4 Workspace & Build System"`
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -123,34 +123,34 @@ description: "Task list for chapter restructuring implementation"
 
 **Note**: Renumber in REVERSE order (13→14, 12→13, ..., 4→5) to avoid naming conflicts
 
-- [ ] T045 [US3] Rename chapter-13 to chapter-14: `git mv docs/chapters/chapter-13-capstone-project docs/chapters/chapter-14-capstone-project`
-- [ ] T046 [US3] Rename chapter-12 to chapter-13: `git mv docs/chapters/chapter-12-deployment docs/chapters/chapter-13-deployment`
-- [ ] T047 [US3] Rename chapter-11 to chapter-12: `git mv docs/chapters/chapter-11-ai-integration docs/chapters/chapter-12-ai-integration`
-- [ ] T048 [US3] Rename chapter-10 to chapter-11: `git mv docs/chapters/chapter-10-humanoid-locomotion docs/chapters/chapter-11-humanoid-locomotion`
-- [ ] T049 [US3] Rename chapter-09 to chapter-10: `git mv docs/chapters/chapter-09-manipulation docs/chapters/chapter-10-manipulation`
-- [ ] T050 [US3] Rename chapter-08 to chapter-09: `git mv docs/chapters/chapter-08-perception docs/chapters/chapter-09-perception`
-- [ ] T051 [US3] Rename chapter-07 to chapter-08: `git mv docs/chapters/chapter-07-navigation docs/chapters/chapter-08-navigation`
-- [ ] T052 [US3] Rename chapter-06 to chapter-07: `git mv docs/chapters/chapter-06-ros2-control docs/chapters/chapter-07-ros2-control`
-- [ ] T053 [US3] Rename chapter-05 to chapter-06: `git mv docs/chapters/chapter-05-gazebo-simulation docs/chapters/chapter-06-gazebo-simulation`
-- [ ] T054 [US3] Rename chapter-04 to chapter-05: `git mv docs/chapters/chapter-04-urdf-modeling docs/chapters/chapter-05-urdf-modeling`
-- [ ] T055 [US3] Find all cross-references to old chapter numbers: `rg 'chapter-(04|05|06|07|08|09|10|11|12|13)-' docs/chapters/ --type md -l`
-- [ ] T056 [US3] Update cross-references for chapter-04→05: Replace `chapter-04-urdf-modeling` with `chapter-05-urdf-modeling` in all files
-- [ ] T057 [US3] Update cross-references for chapter-05→06: Replace `chapter-05-gazebo-simulation` with `chapter-06-gazebo-simulation` in all files
-- [ ] T058 [US3] Update cross-references for chapter-06→07: Replace `chapter-06-ros2-control` with `chapter-07-ros2-control` in all files
-- [ ] T059 [US3] Update cross-references for chapter-07→08: Replace `chapter-07-navigation` with `chapter-08-navigation` in all files
-- [ ] T060 [US3] Update cross-references for chapter-08→09: Replace `chapter-08-perception` with `chapter-09-perception` in all files
-- [ ] T061 [US3] Update cross-references for chapter-09→10: Replace `chapter-09-manipulation` with `chapter-10-manipulation` in all files
-- [ ] T062 [US3] Update cross-references for chapter-10→11: Replace `chapter-10-humanoid-locomotion` with `chapter-11-humanoid-locomotion` in all files
-- [ ] T063 [US3] Update cross-references for chapter-11→12: Replace `chapter-11-ai-integration` with `chapter-12-ai-integration` in all files
-- [ ] T064 [US3] Update cross-references for chapter-12→13: Replace `chapter-12-deployment` with `chapter-13-deployment` in all files
-- [ ] T065 [US3] Update cross-references for chapter-13→14: Replace `chapter-13-capstone-project` with `chapter-14-capstone-project` in all files
-- [ ] T066 [US3] Update sidebar navigation in `sidebars.js` for all renumbered chapters (update labels and paths for chapters 5-14)
-- [ ] T067 [US3] Check docusaurus.config.js for chapter-specific references: `grep 'chapter-' docusaurus.config.js`
-- [ ] T068 [US3] Update any chapter references found in docusaurus.config.js (if any)
-- [ ] T069 [US3] Verify sequential numbering: `ls -d docs/chapters/chapter-*/ | sed 's/.*chapter-\([0-9]*\)-.*/\1/' | sort -n`
-- [ ] T070 [US3] Run build validation: `npm run build`
-- [ ] T071 [US3] Verify git history preserved for renumbered chapters: `git log --follow --oneline docs/chapters/chapter-05-urdf-modeling/index.md`
-- [ ] T072 [US3] Commit User Story 3 changes: `git add . && git commit -m "feat(US3): renumber chapters 4-13 to 5-14"`
+- [X] T045 [US3] Rename chapter-13 to chapter-14: `git mv docs/chapters/chapter-13-capstone-project docs/chapters/chapter-14-capstone-project`
+- [X] T046 [US3] Rename chapter-12 to chapter-13: `git mv docs/chapters/chapter-12-deployment docs/chapters/chapter-13-deployment`
+- [X] T047 [US3] Rename chapter-11 to chapter-12: `git mv docs/chapters/chapter-11-ai-integration docs/chapters/chapter-12-ai-integration`
+- [X] T048 [US3] Rename chapter-10 to chapter-11: `git mv docs/chapters/chapter-10-humanoid-locomotion docs/chapters/chapter-11-humanoid-locomotion`
+- [X] T049 [US3] Rename chapter-09 to chapter-10: `git mv docs/chapters/chapter-09-manipulation docs/chapters/chapter-10-manipulation`
+- [X] T050 [US3] Rename chapter-08 to chapter-09: `git mv docs/chapters/chapter-08-perception docs/chapters/chapter-09-perception`
+- [X] T051 [US3] Rename chapter-07 to chapter-08: `git mv docs/chapters/chapter-07-navigation docs/chapters/chapter-08-navigation`
+- [X] T052 [US3] Rename chapter-06 to chapter-07: `git mv docs/chapters/chapter-06-ros2-control docs/chapters/chapter-07-ros2-control`
+- [X] T053 [US3] Rename chapter-05 to chapter-06: `git mv docs/chapters/chapter-05-gazebo-simulation docs/chapters/chapter-06-gazebo-simulation`
+- [X] T054 [US3] Rename chapter-04 to chapter-05: `git mv docs/chapters/chapter-04-urdf-modeling docs/chapters/chapter-05-urdf-modeling`
+- [X] T055 [US3] Find all cross-references to old chapter numbers: `rg 'chapter-(04|05|06|07|08|09|10|11|12|13)-' docs/chapters/ --type md -l`
+- [X] T056 [US3] Update cross-references for chapter-04→05: Replace `chapter-04-urdf-modeling` with `chapter-05-urdf-modeling` in all files
+- [X] T057 [US3] Update cross-references for chapter-05→06: Replace `chapter-05-gazebo-simulation` with `chapter-06-gazebo-simulation` in all files
+- [X] T058 [US3] Update cross-references for chapter-06→07: Replace `chapter-06-ros2-control` with `chapter-07-ros2-control` in all files
+- [X] T059 [US3] Update cross-references for chapter-07→08: Replace `chapter-07-navigation` with `chapter-08-navigation` in all files
+- [X] T060 [US3] Update cross-references for chapter-08→09: Replace `chapter-08-perception` with `chapter-09-perception` in all files
+- [X] T061 [US3] Update cross-references for chapter-09→10: Replace `chapter-09-manipulation` with `chapter-10-manipulation` in all files
+- [X] T062 [US3] Update cross-references for chapter-10→11: Replace `chapter-10-humanoid-locomotion` with `chapter-11-humanoid-locomotion` in all files
+- [X] T063 [US3] Update cross-references for chapter-11→12: Replace `chapter-11-ai-integration` with `chapter-12-ai-integration` in all files
+- [X] T064 [US3] Update cross-references for chapter-12→13: Replace `chapter-12-deployment` with `chapter-13-deployment` in all files
+- [X] T065 [US3] Update cross-references for chapter-13→14: Replace `chapter-13-capstone-project` with `chapter-14-capstone-project` in all files
+- [X] T066 [US3] Update sidebar navigation in `sidebars.js` for all renumbered chapters (update labels and paths for chapters 5-14)
+- [X] T067 [US3] Check docusaurus.config.js for chapter-specific references: `grep 'chapter-' docusaurus.config.js`
+- [X] T068 [US3] Update any chapter references found in docusaurus.config.js (if any)
+- [X] T069 [US3] Verify sequential numbering: `ls -d docs/chapters/chapter-*/ | sed 's/.*chapter-\([0-9]*\)-.*/\1/' | sort -n`
+- [X] T070 [US3] Run build validation: `npm run build`
+- [X] T071 [US3] Verify git history preserved for renumbered chapters: `git log --follow --oneline docs/chapters/chapter-05-urdf-modeling/index.md`
+- [X] T072 [US3] Commit User Story 3 changes: `git add . && git commit -m "feat(US3): renumber chapters 4-13 to 5-14"`
 
 **Checkpoint**: All user stories should now be independently functional
 
