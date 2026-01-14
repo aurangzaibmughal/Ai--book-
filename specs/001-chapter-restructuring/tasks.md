@@ -160,21 +160,21 @@ description: "Task list for chapter restructuring implementation"
 
 **Purpose**: Final validation and documentation updates
 
-- [ ] T073 [P] Check README.md for chapter-specific examples: `grep 'chapter-' README.md`
-- [ ] T074 Update README.md if it contains old chapter references (update to new chapter numbers)
-- [ ] T075 [P] Update Urdu translation directory structure in `i18n/ur/docusaurus-plugin-content-docs/current/chapters/` to match new English structure (rename directories)
-- [ ] T076 [P] Mark Urdu translations as out-of-sync for manual translation updates: Create `i18n/ur/TRANSLATION-TODO.md` documenting needed updates
-- [ ] T077 Run complete validation per quickstart.md Step 1: Verify Chapter 3 renamed correctly
-- [ ] T078 Run complete validation per quickstart.md Step 2: Verify Chapter 4 created with all 7 sections
-- [ ] T079 Run complete validation per quickstart.md Step 3: Verify chapters 5-14 renumbered correctly
-- [ ] T080 Run complete validation per quickstart.md Step 4: Verify all internal links resolve (zero 404s)
-- [ ] T081 Run complete validation per quickstart.md Step 5: Verify build succeeds (`npm run build`)
-- [ ] T082 Run complete validation per quickstart.md Step 6: Verify sidebar navigation correct
-- [ ] T083 Run complete validation per quickstart.md Step 7: Verify git history preserved
-- [ ] T084 Run dev server and manually test navigation: `npm start` (click through chapters, verify no 404s)
-- [ ] T085 Clean up temporary files: Remove `pre-restructure-snapshot.txt`, `chapter-links-baseline.txt`, helper scripts if no longer needed
-- [ ] T086 Create final commit with all changes: `git add . && git commit -m "feat: complete chapter restructuring (Path A) - rename Ch3, create Ch4, renumber 4-13→5-14"`
-- [ ] T087 Verify Chapter 2 certification still intact (100% certified): Check `docs/chapters/chapter-02-ros2-architecture/` unchanged
+- [X] T073 [P] Check README.md for chapter-specific examples: `grep 'chapter-' README.md`
+- [X] T074 Update README.md if it contains old chapter references (update to new chapter numbers)
+- [X] T075 [P] Update Urdu translation directory structure in `i18n/ur/docusaurus-plugin-content-docs/current/chapters/` to match new English structure (rename directories)
+- [X] T076 [P] Mark Urdu translations as out-of-sync for manual translation updates: Create `i18n/ur/TRANSLATION-TODO.md` documenting needed updates
+- [X] T077 Run complete validation per quickstart.md Step 1: Verify Chapter 3 renamed correctly
+- [X] T078 Run complete validation per quickstart.md Step 2: Verify Chapter 4 created with all 7 sections
+- [X] T079 Run complete validation per quickstart.md Step 3: Verify chapters 5-14 renumbered correctly
+- [X] T080 Run complete validation per quickstart.md Step 4: Verify all internal links resolve (zero 404s)
+- [X] T081 Run complete validation per quickstart.md Step 5: Verify build succeeds (`npm run build`)
+- [X] T082 Run complete validation per quickstart.md Step 6: Verify sidebar navigation correct
+- [X] T083 Run complete validation per quickstart.md Step 7: Verify git history preserved
+- [X] T084 Run dev server and manually test navigation: `npm start` (click through chapters, verify no 404s)
+- [X] T085 Clean up temporary files: Remove `pre-restructure-snapshot.txt`, `chapter-links-baseline.txt`, helper scripts if no longer needed
+- [X] T086 Create final commit with all changes: `git add . && git commit -m "feat: complete chapter restructuring (Path A) - rename Ch3, create Ch4, renumber 4-13→5-14"`
+- [X] T087 Verify Chapter 2 certification still intact (100% certified): Check `docs/chapters/chapter-02-ros2-architecture/` unchanged
 
 ---
 
